@@ -1,0 +1,617 @@
+                                                   The Jenner System               02:44 Friday, December 18, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.PLAYERS           Observations          22
+                         Member Type          DATA                   Variables             8
+                         Engine               PARQUET                Indexes               0
+                         Created              12/18/2026 02:44:08    Observation Length    176
+                         Last Modified        12/18/2026 02:44:08    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  16384
+Max Obs per Page    92
+Filename            /tmp/work/r_df75d2337c844b9c8fd177ea89d5033e/work/955a5030-a632-48ca-9c89-030c5867d10d/players.parqu
+                    et
+Release Created     1.5.144
+Host Created        LINUX
+Inode Number        16548022
+Access Permission   rw-r--r--
+File Size (bytes)   6826
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                            #    Variable       Type    Len
+
+                                            7    birth_city     Char     30
+                                            8    birth_state    Char     30
+                                            6    born           Num       8
+                                            5    collage        Char     40
+                                            3    height         Num       8
+                                            2    Player         Char     40
+                                            1    var1           Num       8
+                                            4    weight         Num       8
+
+
+                                                   The Jenner System               02:44 Friday, December 18, 2026     2
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.PLAYER_DATA       Observations          22
+                         Member Type          DATA                   Variables             8
+                         Engine               PARQUET                Indexes               0
+                         Created              12/18/2026 02:44:08    Observation Length    128
+                         Last Modified        12/18/2026 02:44:08    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  16384
+Max Obs per Page    127
+Filename            /tmp/work/r_df75d2337c844b9c8fd177ea89d5033e/work/955a5030-a632-48ca-9c89-030c5867d10d/player_data.p
+                    arquet
+Release Created     1.5.144
+Host Created        LINUX
+Inode Number        16548023
+Access Permission   rw-r--r--
+File Size (bytes)   6751
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                     #    Variable      Type    Len    Format
+
+                                     7    birth_date    Num       8    DATETIME20.
+                                     8    college       Char     40
+                                     5    height        Char      6
+                                     1    name          Char     40
+                                     4    position      Char      5
+                                     6    weight        Num       8
+                                     3    year_end      Num       8
+                                     2    year_start    Num       8
+
+
+                                                   The Jenner System               02:44 Friday, December 18, 2026     3
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.SEASONS_STATS     Observations          93
+                         Member Type          DATA                   Variables             53
+                         Engine               PARQUET                Indexes               0
+                         Created              12/18/2026 02:44:08    Observation Length    456
+                         Last Modified        12/18/2026 02:44:08    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  40960
+Max Obs per Page    89
+Filename            /tmp/work/r_df75d2337c844b9c8fd177ea89d5033e/work/955a5030-a632-48ca-9c89-030c5867d10d/seasons_stats
+                    .parquet
+Release Created     1.5.144
+Host Created        LINUX
+Inode Number        16548024
+Access Permission   rw-r--r--
+File Size (bytes)   44882
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                              #    Variable    Type    Len
+
+                                              6    Age         Num       8
+                                             48    AST         Num       8
+                                             17    AST_        Num       8
+                                             27    blank2      Num       8
+                                             22    blanl       Num       8
+                                             50    BLK         Num       8
+                                             19    BLK_        Num       8
+                                             30    BPM         Num       8
+                                             29    DBPM        Num       8
+                                             46    DRB         Num       8
+                                             15    DRB_        Num       8
+                                             24    DWS         Num       8
+                                             41    eFG_        Num       8
+                                             32    FG          Num       8
+                                             33    FGA         Num       8
+                                             34    FG_         Num       8
+                                             42    FT          Num       8
+                                             43    FTA         Num       8
+                                             13    FTr         Num       8
+                                             44    FT_         Num       8
+                                              7    G           Num       8
+                                              8    GS          Num       8
+                                              9    MP          Num       8
+                                             28    OBPM        Num       8
+                                             45    ORB         Num       8
+                                             14    ORB_        Num       8
+                                             23    OWS         Num       8
+                                             10    PER         Num       8
+                                             52    PF          Num       8
+                                              1    Player      Char     40
+                                              2    Pos         Char      6
+                                             53    PTS         Num       8
+                                             49    STL         Num       8
+                                             18    STL_        Num       8
+                                              3    Tm          Char      6
+                                             51    TOV         Num       8
+                                             20    TOV_        Num       8
+                                             47    TRB         Num       8
+                                             16    TRB_        Num       8
+                                             11    TS_         Num       8
+                                             21    USG_        Num       8
+                                              4    var1        Num       8
+                                             31    VORP        Num       8
+                                             25    WS          Num       8
+                                             26    WS_48       Num       8
+                                              5    Year        Num       8
+                                             38    _2P         Num       8
+                                             39    _2PA        Num       8
+                                             40    _2P_        Num       8
+                                             35    _3P         Num       8
+                                             36    _3PA        Num       8
+                                             12    _3PAr       Num       8
+                                             37    _3P_        Num       8
+
+
+                                                   The Jenner System               02:44 Friday, December 18, 2026     4
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.SEASONS_STATS1    Observations          93
+                         Member Type          DATA                   Variables             28
+                         Engine               PARQUET                Indexes               0
+                         Created              12/18/2026 02:44:08    Observation Length    256
+                         Last Modified        12/18/2026 02:44:08    Deleted Observations  0
+                         Protection                                  Compressed            NO
+                         Data Set Type                               Sorted                NO
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  24576
+Max Obs per Page    95
+Filename            /tmp/work/r_df75d2337c844b9c8fd177ea89d5033e/work/955a5030-a632-48ca-9c89-030c5867d10d/seasons_stats
+                    1.parquet
+Release Created     1.5.144
+Host Created        LINUX
+Inode Number        16548033
+Access Permission   rw-r--r--
+File Size (bytes)   26941
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                    #    Variable                        Type    Len
+
+                                    5    Age                             Num       8
+                                   26    Assists                         Num       8
+                                   12    DefensiveWinShares              Num       8
+                                   21    EffectiveFieldGoalPercentage    Num       8
+                                   16    FieldGoalAttempts               Num       8
+                                   17    FieldGoalPercentage             Num       8
+                                   15    FieldGoals                      Num       8
+                                   23    FreeThrowAttempts               Num       8
+                                   24    FreeThrowPercentage             Num       8
+                                   10    FreeThrowRate                   Num       8
+                                   22    FreeThrows                      Num       8
+                                    6    Games                           Num       8
+                                    7    GamesStarted                    Num       8
+                                    8    MinutesPlayed                   Num       8
+                                   11    OffensiveWinShares              Num       8
+                                   27    PersonalFouls                   Num       8
+                                    1    Player                          Char     40
+                                   28    Points                          Num       8
+                                    2    position                        Char      6
+                                    4    season                          Num       8
+                                    3    Team                            Char      6
+                                   25    TotalRebounds                   Num       8
+                                    9    TrueShootingPercentage          Num       8
+                                   13    WinShares                       Num       8
+                                   14    WinSharesPer48Min               Num       8
+                                   18    _2P                             Num       8
+                                   19    _2PA                            Num       8
+                                   20    _2P_Percentage                  Num       8
+
+
+                                                   The Jenner System               02:44 Friday, December 18, 2026     5
+
+
+                                                                             Games     Minutes           True
+    Obs    Player             position    Team    season    Age    Games    Started     Played    ShootingPercentage
+
+      1    Alex Acker          SG         DET      2006      23       5         0          35            0.281
+      2    Alex Acker          SG         TOT      2009      26      25         0         199            0.448
+      3    Alex Acker          SG         DET      2009      26       7         0          20            0.379
+      4    Alex Acker          SG         LAC      2009      26      18         0         179            0.460
+      5    Blake Ahearn        PG         MIA      2008      23      12         0         177            0.495
+      6    Blake Ahearn        PG         SAS      2009      24       3         0          19            0.581
+      7    Blake Ahearn        PG         UTA      2012      27       4         0          30            0.357
+      8    Chris Anstey        C          DAL      1998      23      41         8         680            0.455
+      9    Chris Anstey        C          DAL      1999      24      41         4         470            0.418
+     10    Chris Anstey        C          CHI      2000      25      73        11        1007            0.512
+     11    David Andersen      C          HOU      2010      29      63         0         891            0.497
+     12    David Andersen      PF         TOT      2011      30      40         0         373            0.513
+     13    David Andersen      PF         TOR      2011      30      11         0         150            0.559
+     14    David Andersen      PF         NOH      2011      30      29         0         223            0.484
+     15    DeJuan Blair        PF         SAS      2010      20      82        23        1494            0.564
+     16    DeJuan Blair        PF         SAS      2011      21      81        65        1734            0.524
+     17    DeJuan Blair        PF         SAS      2012      22      64        62        1363            0.549
+     18    DeJuan Blair        PF         SAS      2013      23      61        16         851            0.543
+     19    DeJuan Blair        PF         DAL      2014      24      78        13        1214            0.557
+     20    DeJuan Blair        PF         WAS      2015      25      29         0         180            0.469
+     21    DeJuan Blair        C          WAS      2016      26      29         0         218            0.414
+     22    Esteban Batista     PF         ATL      2006      22      57         3         495            0.489
+     23    Esteban Batista     PF         ATL      2007      23      13         0          81            0.524
+     24    Gary Alexander      PF         TOT      1994      24      11         0          55            0.529
+     25    Gary Alexander      PF         MIA      1994      24       4         0          12            0.347
+     26    Gary Alexander      PF         CLE      1994      24       7         0          43            0.564
+     27    Gene Banks          SF         SAS      1982      22      80         4        1700            0.515
+     28    Gene Banks          PF         SAS      1983      23      81        81        2722            0.579
+     29    Gene Banks          PF         SAS      1984      24      80        66        2600            0.606
+     30    Gene Banks          SF         SAS      1985      25      82        41        2091            0.642
+     31    Gene Banks          SF         CHI      1986      26      82        33        2139            0.559
+     32    Gene Banks          SF         CHI      1987      27      63        39        1822            0.580
+     33    Hassan Adams        SG         NJN      2007      22      61         8         495            0.577
+     34    Hassan Adams        SG         TOR      2009      24      12         0          52            0.352
+     35    James Anderson      SF         SAS      2011      21      26         2         286            0.529
+     36    James Anderson      SG         SAS      2012      22      51         2         603            0.483
+     37    James Anderson      SG-SF      TOT      2013      23      39         2         401            0.539
+     38    James Anderson      SF         SAS      2013      23      10         0          94            0.587
+     39    James Anderson      SG         HOU      2013      23      29         2         307            0.526
+     40    James Anderson      SG         PHI      2014      24      80        62        2309            0.530
+     41    James Anderson      SG         SAC      2016      26      51        15         721            0.469
+     42    Jeff Adrien         PF         GSW      2011      24      23         0         196            0.457
+     43    Jeff Adrien         PF         HOU      2012      25       8         0          63            0.493
+     44    Jeff Adrien         PF         CHA      2013      26      52         5         713            0.493
+     45    Jeff Adrien         PF         TOT      2014      27      53        12         961            0.553
+     46    Jeff Adrien         PF         CHA      2014      27      25         0         256            0.559
+     47    Jeff Adrien         PF         MIL      2014      27      28        12         705            0.552
+     48    Jeff Adrien         PF         MIN      2015      28      17         0         215            0.494
+     49    Joe Alexander       SF         MIL      2009      22      59         0         716            0.494
+     50    Joe Alexander       SF         CHI      2010      23       8         0          29            0.273
+
+            Free
+           Throw    Offensive    Defensive      Win           Win         Field        Field
+    Obs     Rate    WinShares    WinShares    Shares    SharesPer48Min    Goals    GoalAttempts
+
+      1    0.000       -0.2         0.0        -0.2         -0.230           4           16
+      2    0.132       -0.1         0.1         0.0         -0.011          30           76
+      3    0.182        0.0         0.0         0.0          0.009           4           11
+      4    0.123       -0.1         0.0         0.0         -0.013          26           65
+      5    0.544       -0.1         0.1         0.0         -0.006          15           57
+      6    0.333        0.0         0.0         0.1          0.149           2            6
+      7    0.000       -0.2         0.0        -0.2         -0.315           4           14
+      8    0.320       -0.2         0.9         0.6          0.044          92          231
+      9    0.345       -0.2         0.4         0.3          0.027          50          139
+     10    0.404        0.6         1.3         1.9          0.090         161          364
+     11    0.197        0.4         0.9         1.3          0.070         147          340
+     12    0.182       -0.1         0.3         0.3          0.032          56          121
+     13    0.149        0.1         0.1         0.2          0.063          23           47
+     14    0.203       -0.2         0.3         0.1          0.012          33           74
+     15    0.325        1.8         2.8         4.6          0.147         275          495
+     16    0.235        1.5         3.2         4.8          0.132         292          583
+     17    0.236        2.2         1.8         4.0          0.142         269          504
+     18    0.258        0.7         1.5         2.2          0.126         142          271
+     19    0.308        1.8         1.5         3.4          0.133         210          393
+     20    0.105       -0.2         0.3         0.1          0.033          26           57
+     21    0.191       -0.3         0.3        -0.1         -0.015          28           68
+     22    0.663       -0.2         0.3         0.1          0.011          34           80
+     23    0.438        0.0         0.1         0.2          0.101           8           16
+     24    0.643       -0.1         0.1         0.0         -0.032           8           14
+     25    1.000        0.0         0.0         0.0         -0.090           1            2
+     26    0.583       -0.1         0.1         0.0         -0.015           7           12
+     27    0.325        1.9         1.6         3.5          0.099         311          652
+     28    0.303        5.9         2.0         7.9          0.140         505          919
+     29    0.361        4.5         1.7         6.2          0.115         424          747
+     30    0.521        3.9         1.8         5.6          0.130         289          493
+     31    0.371        3.7         0.6         4.3          0.097         356          688
+     32    0.316        1.9         1.7         3.6          0.095         249          462
+     33    0.267        0.5         0.5         1.0          0.095          75          135
+     34    0.462       -0.2         0.0        -0.2         -0.144           4           13
+     35    0.222        0.1         0.2         0.3          0.051          31           81
+     36    0.299        0.1         0.4         0.5          0.040          66          174
+     37    0.222        0.4         0.4         0.9          0.106          52          126
+     38    0.360        0.1         0.1         0.2          0.109          11           25
+     39    0.188        0.4         0.3         0.7          0.105          41          101
+     40    0.148        0.9         0.9         1.9          0.039         309          717
+     41    0.163       -0.6         0.4        -0.3         -0.017          67          178
+     42    0.352        0.1         0.1         0.2          0.051          23           54
+     43    0.750        0.1         0.1         0.1          0.106           7           16
+     44    0.595        0.5         0.4         1.0          0.064          72          168
+     45    0.433        1.6         1.1         2.7          0.134         143          275
+     46    0.625        0.4         0.5         0.9          0.170          22           40
+     47    0.400        1.2         0.6         1.8          0.121         121          235
+     48    0.864        0.2         0.2         0.4          0.087          19           44
+     49    0.339       -0.3         0.7         0.4          0.030         102          245
+     50    0.500        0.0         0.0         0.0          0.030           1            6
+
+
+                Field                          _2P_            Effective          Free          Free
+    Obs    GoalPercentage    _2P    _2PA    Percentage    FieldGoalPercentage    Throws    ThrowAttempts
+
+      1         0.250          3      11       0.273             0.281               0            0
+      2         0.395         23      56       0.411             0.441               5           10
+      3         0.364          4       7       0.571             0.364               1            2
+      4         0.400         19      49       0.388             0.454               4            8
+      5         0.263          5      23       0.217             0.351              30           31
+      6         0.333          0       2       0.000             0.500               2            2
+      7         0.286          2       5       0.400             0.357               0            0
+      8         0.398         89     215       0.414             0.405              53           74
+      9         0.360         50     132       0.379             0.360              34           48
+     10         0.442        160     358       0.447             0.444             116          147
+     11         0.432        120     262       0.458             0.472              46           67
+     12         0.463         48      98       0.490             0.496              14           22
+     13         0.489         20      37       0.541             0.521               7            7
+     14         0.446         28      61       0.459             0.480               7           15
+     15         0.556        275     493       0.558             0.556              88          161
+     16         0.501        292     581       0.503             0.501              90          137
+     17         0.534        269     503       0.535             0.534              73          119
+     18         0.524        142     270       0.526             0.524              44           70
+     19         0.534        210     391       0.537             0.534              77          121
+     20         0.456         26      57       0.456             0.456               4            6
+     21         0.412         28      67       0.418             0.412               5           13
+     22         0.425         34      79       0.430             0.425              33           53
+     23         0.500          8      16       0.500             0.500               4            7
+     24         0.571          8      14       0.571             0.571               3            9
+     25         0.500          1       2       0.500             0.500               0            2
+     26         0.583          7      12       0.583             0.583               3            7
+     27         0.477        311     644       0.483             0.477             145          212
+     28         0.550        505     914       0.553             0.550             196          278
+     29         0.568        423     741       0.571             0.568             200          270
+     30         0.586        288     490       0.588             0.587             199          257
+     31         0.517        356     669       0.532             0.517             183          255
+     32         0.539        249     457       0.545             0.539             112          146
+     33         0.556         75     134       0.560             0.556              24           36
+     34         0.308          4      13       0.308             0.308               3            6
+     35         0.383         13      35       0.371             0.494              14           18
+     36         0.379         47     106       0.443             0.434              39           52
+     37         0.413         31      66       0.470             0.496              24           28
+     38         0.440          6      14       0.429             0.540               7            9
+     39         0.406         25      52       0.481             0.485              17           19
+     40         0.431        194     366       0.530             0.511              77          106
+     41         0.376         44      92       0.478             0.441              22           29
+     42         0.426         23      54       0.426             0.426              11           19
+     43         0.438          7      16       0.438             0.438               7           12
+     44         0.429         72     166       0.434             0.429              65          100
+     45         0.520        143     275       0.520             0.520              76          119
+     46         0.550         22      40       0.550             0.550              13           25
+     47         0.515        121     235       0.515             0.515              63           94
+     48         0.432         19      44       0.432             0.432              22           38
+     49         0.416         86     199       0.432             0.449              58           83
+     50         0.167          1       5       0.200             0.167               2            3
+
+
+                 Free           Total                Personal
+    Obs    ThrowPercentage    Rebounds    Assists      Fouls     Points
+
+      1          .                 5          4           4          9
+      2         0.500             24         12           9         72
+      3         0.500              2          1           0          9
+      4         0.500             22         11           9         63
+      5         0.968             19         19          20         70
+      6         1.000              1          2           3          8
+      7          .                 2          1           4         10
+      8         0.716            157         35          95        240
+      9         0.708             97         27          98        134
+     10         0.789            280         65         180        439
+     11         0.687            208         44         119        367
+     12         0.636             84         13          40        134
+     13         1.000             34          7          11         56
+     14         0.467             50          6          29         78
+     15         0.547            526         65         224        638
+     16         0.657            565         77         213        674
+     17         0.613            351         78         168        611
+     18         0.629            230         45         112        328
+     19         0.636            368         70         192        497
+     20         0.667             56          3          41         56
+     21         0.385             57         11          53         61
+     22         0.623            144          7         111        101
+     23         0.571             30          4          13         20
+     24         0.333             15          2          10         19
+     25         0.000              3          1           3          2
+     26         0.429             12          1           7         17
+     27         0.684            411        147         199        767
+     28         0.705            612        279         229       1206
+     29         0.741            582        254         256       1049
+     30         0.774            445        234         220        778
+     31         0.718            360        251         212        895
+     32         0.767            308        170         173        610
+     33         0.667             77         13          47        174
+     34         0.500              7          1           4         11
+     35         0.778             23         18          24         94
+     36         0.750             79         41          35        190
+     37         0.857             72         42          25        149
+     38         0.778             14          9           7         34
+     39         0.895             58         33          18        115
+     40         0.726            300        149         154        810
+     41         0.759             86         41          54        179
+     42         0.579             58         10          28         57
+     43         0.583             22          1          13         21
+     44         0.650            196         36          80        209
+     45         0.639            306         38         108        362
+     46         0.520             88          7          35         57
+     47         0.670            218         31          73        305
+     48         0.579             77         15          30         60
+     49         0.699            115         42         107        278
+     50         0.667              5          2           9          4
+
+
+                                                   The Jenner System               02:44 Friday, December 18, 2026     6
+
+                                                 The LIFETEST Procedure
+
+
+                                                   Product-Limit Survival Estimates                                                   
+
+ seasons            Survival   Failure  Survival Standard Error  Cumulative Hazard  Cum Haz Standard Error  Number Failed  Number Left
+--------  --------  --------  --------  -----------------------  -----------------  ----------------------  -------------  -----------
+ 0.00000              1.0000         0                        0                  0                       0              0           22
+ 2.00000                   .         .                        .                  .                       .              1           21
+ 2.00000                   .         .                        .                  .                       .              2           20
+ 2.00000                   .         .                        .                  .                       .              3           19
+ 2.00000                   .         .                        .                  .                       .              4           18
+ 2.00000              0.7727    0.2273                   0.0893             0.2273                  0.1016              5           17
+ 3.00000                   .         .                        .                  .                       .              6           16
+ 3.00000                   .         .                        .                  .                       .              7           15
+ 3.00000                   .         .                        .                  .                       .              8           14
+ 3.00000              0.5909    0.4091                   0.1048             0.4626                  0.1555              9           13
+ 4.00000                   .         .                        .                  .                       .             10           12
+ 4.00000                   .         .                        .                  .                       .             11           11
+ 4.00000              0.4545    0.5455                   0.1062             0.6933                  0.2048             12           10
+ 5.00000                   .         .                        .                  .                       .             13            9
+ 5.00000                   .         .                        .                  .                       .             14            8
+ 5.00000                   .         .                        .                  .                       .             15            7
+ 5.00000              0.2727    0.7273                   0.0950             1.0933                  0.2862             16            6
+ 6.00000                   .         .                        .                  .                       .             17            5
+ 6.00000                   .         .                        .                  .                       .             18            4
+ 6.00000              0.1364    0.8636                   0.0732             1.5933                  0.4065             19            3
+ 7.00000                   .         .                        .                  .                       .             20            2
+ 7.00000                   .         .                        .                  .                       .             21            1
+ 7.00000                   0    1.0000                        .             2.5933                  0.7061             22            0
+
+                                                   Quartile Estimates                        
+
+                                                                     95% Confidence Interval
+                               Percent  Point Estimate  Transform         [Lower       Upper)
+                           -----------  --------------  -----------  -----------  -----------
+                                    75         6.00000  LOGLOG           4.00000            .
+                                    50         4.00000  LOGLOG           3.00000      5.00000
+                                    25         3.00000  LOGLOG           2.00000      4.00000
+
+                                                    Mean  Standard Error
+                                                --------  --------------
+                                                 4.22727         0.37757
+
+                                Summary of the Number of Censored and Uncensored Values
+
+                                   Total    Failed  Censored  Percent Censored
+                                --------  --------  --------  ----------------
+                                      22        22         0              0.00
+
+
+                                              Kaplan-Meier Curve --overall         02:44 Friday, December 18, 2026     7
+
+                                                 The LIFETEST Procedure
+
+
+                                               Stratum 1: Swing_man = No
+
+
+                                                   Product-Limit Survival Estimates                                                   
+
+ seasons            Survival   Failure  Survival Standard Error  Cumulative Hazard  Cum Haz Standard Error  Number Failed  Number Left
+--------  --------  --------  --------  -----------------------  -----------------  ----------------------  -------------  -----------
+ 0.00000              1.0000         0                        0                  0                       0              0           12
+ 2.00000                   .         .                        .                  .                       .              1           11
+ 2.00000                   .         .                        .                  .                       .              2           10
+ 2.00000              0.7500    0.2500                   0.1250             0.2500                  0.1443              3            9
+ 3.00000                   .         .                        .                  .                       .              4            8
+ 3.00000                   .         .                        .                  .                       .              5            7
+ 3.00000                   .         .                        .                  .                       .              6            6
+ 3.00000              0.4167    0.5833                   0.1423             0.6944                  0.2650              7            5
+ 4.00000                   .         .                        .                  .                       .              8            4
+ 4.00000              0.2500    0.7500                   0.1250             1.0944                  0.3876              9            3
+ 5.00000              0.1667    0.8333                   0.1076             1.4278                  0.5112             10            2
+ 6.00000              0.0833    0.9167                   0.0798             1.9278                  0.7151             11            1
+ 7.00000                   0    1.0000                        .             2.9278                  1.2294             12            0
+
+                                                   Quartile Estimates                        
+
+                                                                     95% Confidence Interval
+                               Percent  Point Estimate  Transform         [Lower       Upper)
+                           -----------  --------------  -----------  -----------  -----------
+                                    75         4.50000  LINEAR           3.00000      6.00000
+                                    50         3.00000  LINEAR           3.00000      4.00000
+                                    25         2.50000  LINEAR           2.00000      3.00000
+
+                                                    Mean  Standard Error
+                                                --------  --------------
+                                                 3.66667         0.46602
+
+                                               Stratum 2: Swing_man = Yes
+
+
+                                                   Product-Limit Survival Estimates                                                   
+
+ seasons            Survival   Failure  Survival Standard Error  Cumulative Hazard  Cum Haz Standard Error  Number Failed  Number Left
+--------  --------  --------  --------  -----------------------  -----------------  ----------------------  -------------  -----------
+ 0.00000              1.0000         0                        0                  0                       0              0           10
+ 2.00000                   .         .                        .                  .                       .              1            9
+ 2.00000              0.8000    0.2000                   0.1265             0.2000                  0.1414              2            8
+ 4.00000              0.7000    0.3000                   0.1449             0.3250                  0.1887              3            7
+ 5.00000                   .         .                        .                  .                       .              4            6
+ 5.00000                   .         .                        .                  .                       .              5            5
+ 5.00000              0.4000    0.6000                   0.1549             0.7536                  0.3112              6            4
+ 6.00000                   .         .                        .                  .                       .              7            3
+ 6.00000              0.2000    0.8000                   0.1265             1.2536                  0.4710              8            2
+ 7.00000                   .         .                        .                  .                       .              9            1
+ 7.00000                   0    1.0000                        .             2.2536                  0.8496             10            0
+
+                                                   Quartile Estimates                        
+
+                                                                     95% Confidence Interval
+                               Percent  Point Estimate  Transform         [Lower       Upper)
+                           -----------  --------------  -----------  -----------  -----------
+                                    75         6.00000  LINEAR           5.00000            .
+                                    50         5.00000  LINEAR           4.00000      6.00000
+                                    25         4.00000  LINEAR           2.00000      5.00000
+
+                                                    Mean  Standard Error
+                                                --------  --------------
+                                                 4.90000         0.56667
+
+                                Summary of the Number of Censored and Uncensored Values      
+
+                           Stratum  Swing_man     Total    Failed  Censored  Percent Censored
+                          --------  ---------  --------  --------  --------  ----------------
+                                 1  No               12        12         0              0.00
+                                 2  Yes              10        10         0              0.00
+                             Total                   22        22         0              0.00
+
+                                                    Rank Statistics       
+
+                                             Swing_man  Log-Rank  Wilcoxon
+                                             ---------  --------  --------
+                                             No           2.8012   47.0000
+                                             Yes         -2.8012  -47.0000
+
+                                     Covariance Matrix for the Log-Rank Statistics
+
+                                     Swing_man        No       Yes
+                                     ---------  --------  --------
+                                     No           3.3649   -3.3649
+                                     Yes         -3.3649    3.3649
+
+                                     Covariance Matrix for the Wilcoxon Statistics
+
+                                     Swing_man         No        Yes
+                                     ---------  ---------  ---------
+                                     No          890.1143  -890.1143
+                                     Yes        -890.1143   890.1143
+
+                                              Test of Equality over Strata          
+
+                                    Test       Chi-Square        DF  Pr > Chi-Square
+                                    ---------  ----------  --------  ---------------
+                                    Log-Rank       2.3320         1           0.1267
+                                    Wilcoxon       2.4817         1           0.1152
+                                    -2Log(LR)      0.4610         1           0.4972
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_career_length_km",
+  "source_file": "nba_career_length_update_10_14 (1).sas",
+  "source_blob_sha": "1439f9d8ca3aed848b7b755014d3296a2265304c",
+  "source_commit": "c6a68ebde17ffdce7feda20fa031a63191886b78",
+  "notes": "Data prep from the NBA career-length script (height/weight conversion, Players/player_data join, season aggregates, categorical recodes). The three PROC IMPORT CSV reads are replaced by inline datalines samples (22 players, 93 season rows) taken from the repo CSVs; analysis steps unchanged. Histograms and plots omitted."
+}
