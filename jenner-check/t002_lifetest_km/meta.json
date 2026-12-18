@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_lifetest_km",
+  "source_file": "nba_career_length_update_10_14 (1).sas",
+  "source_blob_sha": "1439f9d8ca3aed848b7b755014d3296a2265304c",
+  "source_commit": "c6a68ebde17ffdce7feda20fa031a63191886b78",
+  "notes": "Same prep, then the script's PROC LIFETEST Kaplan-Meier runs (overall and stratified by swing_man). PROC IMPORT replaced by inline datalines samples from the repo CSVs; analysis steps unchanged."
+}

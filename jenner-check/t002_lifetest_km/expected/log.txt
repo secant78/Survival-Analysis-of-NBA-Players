@@ -1,0 +1,545 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          *input datas, inline sample rows of Players.csv, player_data.csv and Seasons_Stats.csv;
+5          data WORK.Players;
+6            infile datalines dsd truncover;
+7            length var1 8 Player $40 height 8 weight 8 collage $40 born 8 birth_city $30 birth_state $30;
+8            input var1 Player $ height weight collage $ born birth_city $ birth_state $;
+9            datalines;
+32         ;
+33         run;
+
+NOTE: The data set WORK.PLAYERS has 22 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34
+35         proc contents data=players;
+36         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37
+38         data WORK.player_data;
+39           infile datalines dsd truncover;
+40           length name $40 year_start 8 year_end 8 position $5 height $6 weight 8 birth_date 8 college $40;
+41           format birth_date datetime20.;
+42           input name $ year_start year_end position $ height $ weight birth_date :datetime20. college $;
+43           datalines;
+66         ;
+67         run;
+
+NOTE: The data set WORK.PLAYER_DATA has 22 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+68
+69         proc contents data=player_data;
+70         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+71
+72         data WORK.Seasons_Stats;
+73           infile datalines dsd truncover;
+74           length Player $ 40 Pos $ 6 Tm $ 6;
+75           input var1 Year Player $ Pos $ Age Tm $ G GS MP PER TS_ _3PAr FTr ORB_ DRB_ TRB_ AST_ STL_ BLK_ TOV_ USG_ blanl OWS DWS WS WS_48 blank2 OBPM DBPM BPM VORP FG FGA FG_ _3P _3PA _3P_ _2P _2PA _2P_ eFG_ FT FTA FT_ ORB DRB TRB AST STL BLK TOV PF PTS;
+76           datalines;
+170        ;
+171        run;
+
+NOTE: The data set WORK.SEASONS_STATS has 93 observations and 53 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+172
+173        proc contents data=Seasons_Stats;
+174        run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+175
+176        *tidy up, change formats and modify units;
+177        **************************************************************************************************
+178
+179        ******************************************Player_data file*****************************************;
+180        Proc sort data=player_data;
+181         by name;
+182        run;
+NOTE: There were 22 observations read from the data set WORK.PLAYER_DATA.
+NOTE: The data set WORK.PLAYER_DATA has 22 observations and 8 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+183
+184        Data Player_data1;
+185         set player_data;
+186         *set year to date format;
+187         Year_start=mdy(1,1,year_start);
+188         Year_end=mdy(1,1,year_end);
+189         birth_date=datepart(birth_date);
+190         format year_start year4. year_end year4. birth_date MMDDYY10.;
+191         *uniform the name variable to player;
+192         rename name=player;
+193         *spliting the height to feet and inch;
+194         feet=input(scan(height,1,"-"),f1.);
+195         inch=input(scan(height,2,"-"),f2.);
+196         Drop height;
+197        Run;
+
+NOTE: There were 22 observations read from the data set WORK.PLAYER_DATA.
+NOTE: The data set WORK.PLAYER_DATA1 has 22 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+198
+199        Data Player_data2;
+200          set player_data1;
+201          * putting the height together, and calculate to cm;
+202          Height_cm= (feet*12+inch)*2.54;
+203          drop feet inch;
+204          *calculate the weight from lb to kg;
+205          weight_kg=round(weight*0.453592,0.01);
+206          Drop weight;
+207        run;
+
+NOTE: There were 22 observations read from the data set WORK.PLAYER_DATA1.
+NOTE: The data set WORK.PLAYER_DATA2 has 22 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+208
+209        ***********************************************************************************************
+210        ******************************************players file*****************************************;
+211        Proc sort data=players;
+212        by player;
+213        run;
+NOTE: There were 22 observations read from the data set WORK.PLAYERS.
+NOTE: The data set WORK.PLAYERS has 22 observations and 8 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+214
+215        Data Players1;
+216          set players;
+217          * var1 is the counting var with no meaning;
+218          drop var1;
+219          *format born from num to date;
+220          born=mdy(1,1,born);
+221          format born Year4.;
+222          rename height=height_cm weight=weight_kg;
+223        run;
+
+NOTE: There were 22 observations read from the data set WORK.PLAYERS.
+NOTE: The data set WORK.PLAYERS1 has 22 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+224
+225
+226        *****************************************************************************************************
+227        ******************************************seasons_stats file*****************************************;
+228        proc sort data=seasons_stats;
+229        by player;
+230        run;
+NOTE: There were 93 observations read from the data set WORK.SEASONS_STATS.
+NOTE: The data set WORK.SEASONS_STATS has 93 observations and 53 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+231        *deleting empty variables, observations, rename;
+232        data seasons_stats1;
+233          set seasons_stats;
+234          *delete empty obs;
+235          if player="" then delete;
+236          *delete empty vars;
+237          drop var1 PER _3PAr ORB_ DRB_ TRB_ AST_ STL_ BLK_ TOV_ USG_ blanl blank2 DBPM BPM VORP _3P _3PA STL BLK
+238          ORB DRB OBPM TOV _3P_;
+239          *get the names of var meanningful;
+240          rename year=season POS=position Tm=Team G=Games TS_=TrueShootingPercentage MP = MinutesPlayed GS = GamesStarted
+241                 FTr=FreeThrowRate OWS=OffensiveWinShares DWS=DefensiveWinShares WS=WinShares WS_48=WinSharesPer48Min
+242                 FG=FieldGoals FGA=FieldGoalAttempts FG_=FieldGoalPercentage _2P_=_2P_Percentage
+243                 eFG_=EffectiveFieldGoalPercentage FT=FreeThrows FTA=FreeThrowAttempts FT_=FreeThrowPercentage
+244                 AST=Assists PF=PersonalFouls PTS=Points TRB=TotalRebounds;
+245        run;
+
+NOTE: There were 93 observations read from the data set WORK.SEASONS_STATS.
+NOTE: The data set WORK.SEASONS_STATS1 has 93 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+246
+247        proc contents data=seasons_stats1;
+248        run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+249
+250        *deleted 67 obs (24691-24624), 53 to 26 vars;
+251        *readded games started and minutes played variables
+252
+253        *formating;
+254        data seasons_stats2;
+255         set seasons_stats1;
+256         *format seasons to date;
+257         season=mdy(1,1,season);
+258         format season year4.;
+259        run;
+
+NOTE: There were 93 observations read from the data set WORK.SEASONS_STATS1.
+NOTE: The data set WORK.SEASONS_STATS2 has 93 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+260
+261
+262        ********************************************************************************************************
+263        **********************************merging table player_data and players*********************************;
+264        Proc sort data=player_Data2;
+265         by player;
+266        run;
+NOTE: There were 22 observations read from the data set WORK.PLAYER_DATA2.
+NOTE: The data set WORK.PLAYER_DATA2 has 22 observations and 8 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+267        Proc sort data=players1;
+268         by player;
+269        run;
+NOTE: There were 22 observations read from the data set WORK.PLAYERS1.
+NOTE: The data set WORK.PLAYERS1 has 22 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+270
+271        *join two tables
+272        create var play_name with players in both table
+273        (there are incomplete names and names with * in player1),
+274        the weight and the height in two tables are a little different,
+275        fill in the college info;
+276
+277        Proc sql;
+278          create table Player_full as
+279           select players1.player as player1,
+280                 player_data2.player as player2,
+281             case when player2 contains player1
+282               then player2
+283               when player1 contains player2
+284               then player2
+285               when player1 is missing
+286               then player2
+287               else player1
+288               end as player_name,
+289             birth_date, born, birth_city, Birth_state, year_start, year_end, position,
+290           Case when players1.height_cm=.
+291                then player_data2.height_cm
+292                else players1.height_cm
+293                end as height_cm,
+294           case when players1.weight_kg=.
+295                then player_data2.weight_kg
+296                else players1.weight_kg
+297                end as weight_kg,
+298            case when players1.collage=""
+299               then player_data2.college
+300               else players1.collage
+301               end as college
+302            from Players1 right join player_data2
+303            on players1.player= player_data2.player;
+NOTE: Table WORK.PLAYER_FULL created, with 22 rows and 13 columns.
+304        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.04 seconds
+      
+
+305
+306        *drop the dup vars;
+307        data Player_final;
+308           set player_full;
+309           drop player1 player2 born;
+310           rename player_name=player;
+311           run;
+
+NOTE: There were 22 observations read from the data set WORK.PLAYER_FULL.
+NOTE: The data set WORK.PLAYER_FINAL has 22 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+312
+313        *******************************************ADD VARIABLES NEEDED*****************************************
+314
+315        *calculate the vars needed;
+316        data player_final1;
+317           set player_final;
+318           start_age=round(((year_start-birth_date-int(int((year_start-birth_date)/365)/4))/365),1);
+319           Career_length=int((year_end-year_start-int(int((year_end-year_start)/365)/4))/365);
+320           BMI=weight_kg/((Height_cm/100)**2);
+321           *add variable swing man;
+322           if length(position)=3 then do;
+323           Swing_man="Yes";
+324           end;
+325           if length(position)=1 then do;
+326           Swing_man="No";
+327           end;
+328           if position="" then do;
+329           Swing_man="NA";
+330           end;
+331           *edit position, switch position c-f to f-c and g-f to f-g;
+332           if position="C-F" then position="F-C";
+333           else if position="G-F" then position="F-G";
+334        run;
+
+NOTE: There were 22 observations read from the data set WORK.PLAYER_FINAL.
+NOTE: The data set WORK.PLAYER_FINAL1 has 22 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+335
+336        *********************more data set editing to perform analysis***********************************;
+337        *********************credit: Sean****************************************************************;
+338
+339
+340        *********************adding censor column to player_final1 data set**********;
+341        data player_final1_edit;
+342        	set player_final1;
+343        	censor = 1;
+344
+345
+346        proc print data = seasons_stats2 (obs = 50);
+
+NOTE: There were 22 observations read from the data set WORK.PLAYER_FINAL1.
+NOTE: The data set WORK.PLAYER_FINAL1_EDIT has 22 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+347
+348
+349        ****************getting counts and averages for relevant columns in the season stats data set************;
+350
+351        proc sql;
+
+NOTE: There were 50 observations read from the data set WORK.SEASONS_STATS2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+352        create table player_seasons_total1 as
+353         select player, season, games, points, trueshootingpercentage, freethrowrate, assists,
+354         freethrowpercentage, team
+355          from seasons_stats2
+356           order by player;
+NOTE: Table WORK.PLAYER_SEASONS_TOTAL1 created, with 93 rows and 9 columns.
+357        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+358
+359
+360        proc sql;
+361          create table player_season_count as
+362          select player, count(season) as seasons, avg(games) as avg_games, avg(points) as avg_points,
+363          avg(trueshootingpercentage) as avg_shootingpercentage, avg(freethrowrate) as avg_freethrowrt,
+364          avg(assists) as avg_assists, avg(freethrowpercentage) as avg_freethrowpct, count(distinct team) as team_count
+365         from player_seasons_total1
+366          group by player;
+NOTE: Table WORK.PLAYER_SEASON_COUNT created, with 22 rows and 9 columns.
+367        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+368
+369
+370        *******************merge the edited player data set and seasons data set together********************;
+371        data combined3;
+372        	merge player_final1_edit player_season_count;
+373        	by player;
+374
+375        *******************turn all relevant variables into categorical variables****************************;
+376
+377        data player_career_length;
+WARNING: Multiple lengths were specified for the BY variable player by input data sets. This may cause unexpected results.
+
+NOTE: There were 22 observations read from the data set WORK.PLAYER_FINAL1_EDIT.
+NOTE: There were 22 observations read from the data set WORK.PLAYER_SEASON_COUNT.
+NOTE: The data set WORK.COMBINED3 has 22 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+378        	set combined3;
+379        	* bmi categories determined by official bmi chart;
+380        	if bmi lt 18.5 then bmi_recode = 'Underweight';
+381        	else if bmi ge 18.5 and bmi lt 25 then bmi_recode = 'Normal';
+382        	else if bmi ge 25 and bmi lt 30 then bmi_recode = 'Overweight';
+383        	else if bmi ge 30 then bmi_recode = 'Obese';
+384
+385        	/*
+386        	average number of games levels:
+387        	0 to 24%	0 - 22.5000
+388        	25 to 49% 	22.5 - 43.5714
+389        	50 to 74% 	43.5714 - 59.4211
+390        	75 to 100%	59.4211 and up
+391        	50 and 75 has been combined
+392        	*/
+393
+394        	if avg_games lt 22.5000 and avg_games ge 0 then average_games = 'low';
+395        	else if avg_games lt 43.5714 and avg_games ge 22.5000 then average_games = 'medium';
+396        	else if avg_games ge 43.5714 then average_games = 'high';
+397
+398
+399
+400        	*average shooting percentage levels:
+401        	0 to 20th percentile: very low (0 - .454)
+402        	21st to 40th percentile: low (.454 - .49018)
+403        	41st to 60th percentile: medium (.49018 - .51344)
+404        	61st to 80th percentile: high	(.51344 - .53833)
+405        	81st to 100 percentile: very high (.53833 - 1);
+406
+407        	if avg_shootingpercentage le .454 and avg_shootingpercentage ge 0 then average_shootingpercentage = 'very low';
+408        	else if avg_shootingpercentage le 0.49018 and avg_shootingpercentage gt .454 then average_shootingpercentage = 'low';
+409        	else if avg_shootingpercentage le 0.51344 and avg_shootingpercentage gt 0.49018
+410        	then average_shootingpercentage = 'medium';
+411        	else if avg_shootingpercentage le 0.53833 and avg_shootingpercentage gt 0.51344
+412        	then average_shootingpercentage = 'high';
+413        	else if avg_shootingpercentage gt 0.53833 then average_shootingpercentage = 'very high';
+414
+415        	/*
+416        	Quantiles for assists column
+417        		95%	264.667
+418        		90%	199.091
+419        		75% Q3	104.273
+420        		50% Median	42.000
+421        		25% Q1	11.000
+422        	*/
+423
+424        	if avg_assists le 11.000 and avg_assists ge 0 then average_assists = '25pct';
+425        	else if avg_assists le 42.000 and avg_assists gt 11.000 then average_assists = 'median';
+426        	else if avg_assists le 104.273 and avg_assists gt 42.000 then average_assists = '75pct';
+427        	else if avg_assists le 199.091 and avg_assists gt 104.273 then average_assists = '90pct';
+428        	else if avg_assists le 264.667 and avg_assists gt 199.091 then average_assists = '95pct';
+429        	else if avg_assists gt 264.667 then average_assists = 'greater than 95 pct';
+430
+431        	/*
+432
+433        	Quantiles for points column
+434        		95%	1041.455
+435        		90%	817.231
+436        		75% Q3	492.667
+437        		50% Median	222.688
+438        		25% Q1	62.000
+439        	*/
+440
+441        	if avg_points le 62.000 and avg_points ge 0 then average_points = '25pct';
+442        	else if avg_points le 222.688 and avg_points gt 62.000 then average_points = 'median';
+443        	else if avg_points le 492.667 and avg_points gt 222.688 then average_points = '75pct';
+444        	else if avg_points le 817.231 and avg_points gt 492.667 then average_points = '90pct';
+445        	else if avg_points le 1041.455 and avg_points gt 817.231 then average_points = '95pct';
+446        	else if avg_points gt 1041.455 then average_points = 'greater than 95 pct';
+447
+448        	*average free throw percentage levels:
+449        	0 to 20th percentile: very low (0 - .6)
+450        	21st to 40th percentile: low (.6 - .685)
+451        	41st to 60th percentile: medium (.685 - .7436)
+452        	61st to 80th percentile: high	(.7436 - .79733)
+453        	81st to 100 percentile: very high (.79733 - 1);
+454
+455        	if avg_freethrowpct lt 0.6 and avg_freethrowpct ge 0 then average_ft_pct = 'very low';
+456        	else if avg_freethrowpct lt 0.685 and avg_freethrowpct ge 0.6 then average_ft_pct = 'low';
+457        	else if avg_freethrowpct lt 0.7436 and avg_freethrowpct ge 0.685 then average_ft_pct = 'medium';
+458        	else if avg_freethrowpct lt 0.79733 and avg_freethrowpct ge 0.7436 then average_ft_pct = 'high';
+459        	else if avg_freethrowpct ge 0.79733 then average_ft_pct = 'very high';
+460
+461        	*starting age levels extremely subjective. didn't use traditional statistics to determine levels;
+462        	if start_age=18 or start_age = 19 then starting_age = '18 or 19';
+463        	else if start_age=20 then starting_age = '20 years';
+464        	else if start_age=21 then starting_age = '21 years';
+465        	else if start_age=22 then starting_age = '22 years';
+466        	else if start_age gt 22 and start_age le 25 then starting_age = '23 to 25';
+467        	else if start_age gt 25 then starting_age = 'greater than 25';
+468
+469         	if team_count > 1 then multiple_teams = 'Yes';
+470         	else if team_count = 1 then multiple_teams = 'No';
+471        	run;
+
+NOTE: There were 22 observations read from the data set WORK.COMBINED3.
+NOTE: The data set WORK.PLAYER_CAREER_LENGTH has 22 observations and 31 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+472
+473        proc lifetest data = combined3 method=km nelson plots=(s,h(BW=4));
+474        	time seasons*Censor(0);
+475        	run;
+NOTE: PROCEDURE LIFETEST used (Total process time):
+      real time           0.22 seconds
+      cpu time            0.20 seconds
+      
+
+476
+477        RUN;
+478
+479        ****************kaplan-meier curves for swing man***************************;
+480
+481        ods output ProductLimitEstimates = ple;
+482        PROC LIFETEST DATA = player_career_length METHOD=KM Nelson PLOTS=(h,h(BW=4 kernel=E))
+483        outsurv=out2 conftype= linear confband = all alpha=0.05;
+484        TIME seasons*censor(0);
+485        strata swing_man;
+486        TITLE1 FONT="Arial 10pt" HEIGHT=1 BOLD 'Kaplan-Meier Curve --overall';
+487        RUN;
+NOTE: The data set WORK.OUT2 has 13 observations and 12 variables.
+NOTE: PROCEDURE LIFETEST used (Total process time):
+      real time           0.36 seconds
+      cpu time            0.36 seconds
+      
+

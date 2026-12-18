@@ -1,0 +1,22 @@
+{
+  "_captured_at": "2026-12-18T02:44:07.811741Z",
+  "_captured_run_id": "r_7d3be0145b564b849dda32fa3cadaaef",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set WORK.COMBINED3 has 22 observations and 23 variables.",
+    "NOTE: The data set WORK.PLAYER_CAREER_LENGTH has 22 observations and 31 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_errors": [],
+    "parse_warnings": [],
+    "runtime_errors": [],
+    "runtime_warnings": [
+      "Multiple lengths were specified for the BY variable player by input data sets. This may cause unexpected results."
+    ]
+  }
+}
